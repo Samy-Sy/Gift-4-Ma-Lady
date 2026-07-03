@@ -1,0 +1,194 @@
+/* Variables con la paleta cálida y romántica de la segunda imagen */
+:root {
+    --text-color: #4a2c1d;       /* Marrón chocolate cálido para el texto */
+    --accent-red: #d90429;
+    --accent-pink: #ff4d6d;
+    --accent-yellow: #ffbe0b;
+    --accent-orange: #fb5607;
+    --trunk-color: #008f8f;      /* Verde turquesa del tronco */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Fondo rosado suave degradado tipo acuarela */
+    background: linear-gradient(135deg, #fceded 0%, #fbe0e3 100%);
+    font-family: 'Segoe UI', Georgia, serif;
+}
+
+/* Contenedor Principal */
+.San_Valentin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 680px;
+    background: rgba(255, 255, 255, 0.4); /* Fondo sutil que se funde con la página */
+    border-radius: 15px;
+    padding: 35px 35px 20px 35px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(74, 44, 29, 0.08);
+}
+
+/* Distribución superior: Carta a la izquierda, Árbol a la derecha */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Alinea la base del árbol con el texto inferior */
+    gap: 20px;
+}
+
+/* --- CARTA DE AMOR --- */
+.love-letter {
+    flex: 1.2;
+    color: var(--text-color);
+    padding-bottom: 20px;
+}
+
+.love-letter h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--text-color);
+}
+
+.love-letter p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 15px 0;
+}
+
+.love-letter .signature {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* --- EL ÁRBOL DE 360 CORAZONES --- */
+.heart-tree-container {
+    width: 220px;
+    height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Contenedor donde JavaScript colocará las 360 hojas */
+.heart-crown {
+    position: relative;
+    width: 200px;
+    height: 180px;
+    margin-bottom: -25px;
+    z-index: 2;
+    /* Fondo difuminado suave para dar calidez al centro */
+    background: radial-gradient(circle at 50% 50%, rgba(255, 180, 195, 0.4) 0%, rgba(255, 220, 150, 0.2) 60%, transparent 80%);
+}
+
+/* Estilo individual de cada corazoncito generado */
+.heart-leaf {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1); /* Sombrita suave para dar efecto 3D */
+}
+
+/* TRONCO Y RAMITAS CONECTADAS */
+.tree-trunk {
+    width: 28px;
+    height: 100px;
+    background-color: var(--trunk-color);
+    clip-path: polygon(32% 0%, 68% 0%, 100% 100%, 0% 100%);
+    z-index: 1;
+    position: relative;
+}
+
+.tree-trunk::before,
+.tree-trunk::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    width: 6px;
+    height: 45px;
+    background-color: var(--trunk-color);
+    border-radius: 3px;
+}
+
+.tree-trunk::before {
+    left: -8px;
+    transform: rotate(-35deg);
+}
+
+.tree-trunk::after {
+    right: -8px;
+    transform: rotate(35deg);
+}
+
+/* --- HOJAS CAYENDO --- */
+.heart-tree-container::before,
+.heart-tree-container::after {
+    content: "♥";
+    position: absolute;
+    font-size: 18px;
+    z-index: 3;
+    animation: caer 4.5s linear infinite;
+}
+
+.heart-tree-container::before {
+    color: var(--accent-pink);
+    left: 25px;
+    top: 95px;
+    animation-delay: 0.3s;
+}
+
+.heart-tree-container::after {
+    color: var(--accent-orange);
+    right: 35px;
+    top: 130px;
+    animation-delay: 2.2s;
+}
+
+@keyframes caer {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(85px) rotate(60deg); opacity: 0; }
+}
+/* --- SECCIÓN INFERIOR: RELOJ Y LÍNEA DE SUELO --- */
+.romantic-clock {
+    color: var(--text-color);
+    position: relative;
+    /* La línea oscura horizontal sobre la que descansa todo */
+    border-bottom: 2px solid var(--text-color);
+    padding-bottom: 8px;
+    margin-top: -10px;
+}
+
+.romantic-clock p {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+    color: #6a4a3a;
+}
+
+/* Estilo estilizado para los textos del contador (días, horas...) */
+.time-counter {
+    font-size: 1.15rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Números del contador grandes y destacados como en la imagen 2 */
+.time-counter span {
+    font-size: 2.1rem;
+    font-weight: normal;
+    color: var(--text-color);
+    margin-left: 4px;
+    letter-spacing: -1px;
+}
